@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Utility - Project Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100vh;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+        }
+
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            padding: 60px 40px;
+            position: relative;
+        }
+
+        /* Slide Backgrounds */
+        .slide-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .slide-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .slide-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .slide-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .slide-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .slide-6 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .slide-7 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .slide-8 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .slide-9 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .slide-10 { background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%); }
+        .slide-11 { background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); }
+        .slide-12 { background: linear-gradient(135deg, #f77062 0%, #fe5196 100%); }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s;
+        }
+
+        h2 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInDown 0.8s;
+        }
+
+        h3 {
+            font-size: 2em;
+            margin: 20px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s;
+        }
+
+        .content-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 1000px;
+            width: 90%;
+            margin: 20px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 1s;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.3);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .function-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .function-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid rgba(255,255,255,0.5);
+            transition: all 0.3s;
+        }
+
+        .function-item:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(10px);
+        }
+
+        .function-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .flow-diagram {
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .tech-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px 30px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+        }
+
+        .highlight-box {
+            background: rgba(255,255,255,0.25);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #fff;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .pros, .cons {
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .pros h3 { color: #4ade80; }
+        .cons h3 { color: #f87171; }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 15px;
+            line-height: 2;
+        }
+
+        li {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 2em; }
+            .pros-cons { grid-template-columns: 1fr; }
+            .content-box { padding: 20px; }
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-box {
+            text-align: center;
+            background: rgba(255,255,255,0.2);
+            padding: 20px 30px;
+            border-radius: 15px;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+    </style>
+    <!-- <style>   
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100vh;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+        }
+
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            padding: 60px 40px;
+            position: relative;
+        }
+
+        /* Slide Backgrounds */
+        .slide-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slide-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .slide-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #1a1a2e;
+        }
+
+        .slide-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: #1a1a2e;
+        }
+
+        .slide-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #1a1a2e;
+        }
+
+        .slide-6 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .slide-7 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #1a1a2e;
+        }
+
+        .slide-8 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #1a1a2e;
+        }
+
+        .slide-9 {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #1a1a2e;
+        }
+
+        .slide-10 {
+            background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%);
+            color: #1a1a2e;
+        }
+
+        .slide-11 {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            color: #1a1a2e;
+        }
+
+        .slide-12 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slide-13 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .slide-14 {
+            background: linear-gradient(135deg, #f77062 0%, #fe5196 100%);
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s;
+        }
+
+        h2 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: fadeInDown 0.8s;
+        }
+
+        h3 {
+            font-size: 2em;
+            margin: 20px 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s;
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 1000px;
+            width: 90%;
+            margin: 20px 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .function-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .function-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s;
+        }
+
+        .function-item:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(10px);
+        }
+
+        .function-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .flow-diagram {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 30px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+        }
+
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #fff;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .pros,
+        .cons {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .pros h3 {
+            color: #4ade80;
+        }
+
+        .cons h3 {
+            color: #f87171;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 15px;
+            line-height: 2;
+        }
+
+        li {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0) translateX(-50%);
+            }
+
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            .content-box {
+                padding: 20px;
+            }
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 30px;
+            border-radius: 15px;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+    </style> -->
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide slide-1">
+            <div class="slide-number">1/14</div>
+            <h1>🔐 Simple Password Utility</h1>
+            <p class="subtitle">A Comprehensive Password Management System</p>
+            <div class="content-box">
+                <h3 style="text-align: center; margin-bottom: 20px;">Project Overview</h3>
+                <p style="font-size: 1.2em; line-height: 1.8; text-align: center;">
+                    A secure and user-friendly command-line application designed to help manage passwords.
+                    This project includes password strength checking, random password generation, secure storage, and
+                    retrieval features.
+                </p>
+            </div>
+            <div class="scroll-hint">⬇ Scroll Down</div>
+        </div>
+
+        <!-- Slide 2: Project Features -->
+        <div class="slide slide-2">
+            <div class="slide-number">2/14</div>
+            <h2>✨ Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Password Strength Checker</h3>
+                    <p>Evaluates password strength on a 0-5 scale</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎲</div>
+                    <h3>Password Generator</h3>
+                    <p>Generates strong random passwords</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Password Storage</h3>
+                    <p>Saves passwords in an organized format</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3>View Passwords</h3>
+                    <p>Secure access with master key authentication</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Technical Stack -->
+        <div class="slide slide-3">
+            <div class="slide-number">3/14</div>
+            <h2>🛠️ Technical Stack & Concepts</h2>
+            <div class="content-box">
+                <h3>Programming Language</h3>
+                <div class="tech-stack">
+                    <div class="tech-item">C Language</div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Core Concepts Used</h3>
+                <div class="tech-stack">
+                    <div class="tech-item">File Handling</div>
+                    <div class="tech-item">String Manipulation</div>
+                    <div class="tech-item">Functions</div>
+                    <div class="tech-item">Loops & Control Structures</div>
+                    <div class="tech-item">Random Number Generation</div>
+                    <div class="tech-item">User Input Handling</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Program Statistics -->
+        <div class="slide slide-4">
+            <div class="slide-number">4/14</div>
+            <h2>📊 Program Statistics</h2>
+            <div class="content-box">
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Functions</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Menu Options</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">66</span>
+                        <span class="stat-label">Character Pool</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Constants Defined</span>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 40px;">
+                    <h3>Important Constants</h3>
+                    <ul>
+                        <li><strong>MAX_PASS:</strong> 64 - Maximum password length</li>
+                        <li><strong>DATA_FILE:</strong> "passwords.txt" - File for storing passwords</li>
+                        <li><strong>MASTER_KEY:</strong> "12345678" - Default master key</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Functions Overview -->
+        <div class="slide slide-5">
+            <div class="slide-number">5/14</div>
+            <h2>⚙️ Functions Architecture</h2>
+            <div class="content-box">
+                <ul class="function-list">
+                    <li class="function-item">
+                        <div class="function-name">1. check_strength()</div>
+                        <p>Calculates password strength by checking for uppercase letters, lowercase letters, digits,
+                            special characters, and length to provide a score from 0-5.</p>
+                    </li>
+                    <li class="function-item">
+                        <div class="function-name">2. generate_password()</div>
+                        <p>Generates a random password of user-specified length. The character pool includes uppercase
+                            letters, lowercase letters, digits, and special characters.</p>
+                    </li>
+                    <li class="function-item">
+                        <div class="function-name">3. save_password()</div>
+                        <p>Saves the service name, username, and password to a file in pipe-separated format.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 6: More Functions -->
+        <div class="slide slide-6">
+            <div class="slide-number">6/14</div>
+            <h2>⚙️ Functions Architecture (Continued)</h2>
+            <div class="content-box">
+                <ul class="function-list">
+                    <li class="function-item">
+                        <div class="function-name">4. verify_master_key()</div>
+                        <p>Compares user input with the predefined master key. Provides a security layer for accessing
+                            saved passwords.</p>
+                    </li>
+                    <li class="function-item">
+                        <div class="function-name">5. view_passwords()</div>
+                        <p>After verifying the master key, reads and displays saved passwords from the file.</p>
+                    </li>
+                    <li class="function-item">
+                        <div class="function-name">6. main()</div>
+                        <p>The central controller of the program. Displays the menu and calls functions based on user
+                            choice. Runs in an infinite loop.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: Program Flow -->
+        <div class="slide slide-7">
+            <div class="slide-number">7/14</div>
+            <h2>🔄 Program Flow</h2>
+            <div class="content-box">
+                <div class="flow-diagram">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">Main Program Flow</h3>
+                    <div style="text-align: left; line-height: 2;">
+                        <strong>START</strong><br>
+                        ↓<br>
+                        Initialize Variables<br>
+                        ↓<br>
+                        Initialize Random Generator (srand)<br>
+                        ↓<br>
+                        Print Welcome Message<br>
+                        ↓<br>
+                        <strong style="color: #f5576c;">⟲ MAIN LOOP (Infinite)</strong><br>
+                        ↓<br>
+                        Display Menu (1-5 Options)<br>
+                        ↓<br>
+                        Read User Choice<br>
+                        ↓<br>
+                        <strong>SWITCH Statement</strong><br>
+                        • Case 1 → Check Password Strength<br>
+                        • Case 2 → Generate Password<br>
+                        • Case 3 → Save Password<br>
+                        • Case 4 → View Passwords<br>
+                        • Case 5 → Exit Program<br>
+                        ↓<br>
+                        Loop Back or Exit<br>
+                        ↓<br>
+                        <strong>END</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Password Strength Logic -->
+        <div class="slide slide-8">
+            <div class="slide-number">8/14</div>
+            <h2>🎯 Password Strength Scoring</h2>
+            <div class="content-box">
+                <h3>Scoring Criteria (0-5 Scale)</h3>
+                <div class="highlight-box">
+                    <p style="font-size: 1.2em; margin-bottom: 15px;"><strong>+1 Point</strong> for each condition met:
+                    </p>
+                    <ul style="font-size: 1.1em;">
+                        <li>✓ Password length ≥ 8 characters</li>
+                        <li>✓ Contains uppercase letters (A-Z)</li>
+                        <li>✓ Contains lowercase letters (a-z)</li>
+                        <li>✓ Contains digits (0-9)</li>
+                        <li>✓ Contains special characters (!@#$)</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <h3>Rating Categories</h3>
+                    <ul style="font-size: 1.1em;">
+                        <li><strong style="color: #f87171;">Score ≤ 2:</strong> Weak Password</li>
+                        <li><strong style="color: #fbbf24;">Score 3-4:</strong> Medium Password</li>
+                        <li><strong style="color: #4ade80;">Score 5:</strong> Strong Password</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: File Handling -->
+        <div class="slide slide-9">
+            <div class="slide-number">9/14</div>
+            <h2>📁 File Handling Mechanism</h2>
+            <div class="content-box">
+                <h3>File Operations Used</h3>
+
+                <div class="highlight-box">
+                    <h3>📝 Writing (Save Password)</h3>
+                    <ul>
+                        <li><strong>Mode:</strong> Append ("a")</li>
+                        <li><strong>Function:</strong> fopen(), fprintf(), fclose()</li>
+                        <li><strong>Format:</strong> service | username | password</li>
+                        <li><strong>Benefit:</strong> Existing data is preserved</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>👁️ Reading (View Passwords)</h3>
+                    <ul>
+                        <li><strong>Mode:</strong> Read ("r")</li>
+                        <li><strong>Function:</strong> fopen(), fgets(), fclose()</li>
+                        <li><strong>Security:</strong> Master key verification required</li>
+                        <li><strong>Method:</strong> Line-by-line reading</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Important Concepts -->
+        <div class="slide slide-10">
+            <div class="slide-number">10/14</div>
+            <h2>🧠 Key Programming Concepts</h2>
+            <div class="content-box">
+                <div class="highlight-box">
+                    <h3>1. Random Number Generation</h3>
+                    <p><strong>srand(time(NULL)):</strong> Seeds the random generator with the current time</p>
+                    <p><strong>rand() % n:</strong> Generates a random number between 0 and n-1</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>2. String Manipulation</h3>
+                    <p><strong>strlen():</strong> Calculates string length</p>
+                    <p><strong>strcmp():</strong> Compares two strings</p>
+                    <p>Character array indexing for password analysis</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>3. File I/O Operations</h3>
+                    <p>Opening files in different modes (read/append)</p>
+                    <p>Reading and writing formatted data</p>
+                    <p>Proper file closure to prevent data loss</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Advantages & Limitations -->
+        <div class="slide slide-11">
+            <div class="slide-number">11/14</div>
+            <h2>⚖️ Advantages & Limitations</h2>
+            <div class="content-box">
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h3>✅ Advantages</h3>
+                        <ul>
+                            <li>Simple and easy to use</li>
+                            <li>Lightweight application</li>
+                            <li>No external dependencies</li>
+                            <li>Cross-platform compatible</li>
+                            <li>Open-source and customizable</li>
+                            <li>Educational value for learning C</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h3>⚠️ Limitations</h3>
+                        <ul>
+                            <li>Passwords stored in plain text</li>
+                            <li>Basic master key security</li>
+                            <li>No encryption implemented</li>
+                            <li>Command-line interface only</li>
+                            <li>Single-user system</li>
+                            <li>Limited error handling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Team Details -->
+        <div class="slide slide-12">
+            <div class="slide-number">12/14</div>
+            <h2>👥 Team Members</h2>
+            <div class="content-box">
+                <div class="features-grid" style="margin-top: 20px;">
+                    <div class="feature-card">
+                        <div class="feature-icon">👩‍💻</div>
+                        <h3>Priya Singh</h3>
+                        <p style="font-size: 1em; opacity: 0.9; margin-top: 10px;">25SCSE1470091</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍💻</div>
+                        <h3>Riyan Khan</h3>
+                        <p style="font-size: 1em; opacity: 0.9; margin-top: 10px;">25SCSE1470013</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍💻</div>
+                        <h3>Shivendra Kumar Sinha</h3>
+                        <p style="font-size: 1em; opacity: 0.9; margin-top: 10px;">25SCSE1470050</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Contribution Details -->
+        <div class="slide slide-11">
+            <div class="slide-number">13/14</div>
+            <h2>🤝 Team Contributions</h2>
+            <div class="content-box">
+                <ul class="function-list">
+                    <li class="function-item">
+                        <div class="function-name">Priya Singh</div>
+                        <p><strong>Core Development:</strong> Designed and implemented the password strength validation
+                            algorithm and random password generation functionality. Developed comprehensive presentation
+                            content and structured the technical documentation.</p>
+                    </li>
+                    <li class="function-item">
+                        <div class="function-name">Shivendra Kumar Sinha</div>
+                        <p><strong>Security Implementation:</strong> Architected and developed the master key
+                            verification system to ensure secure authentication and protected access to stored
+                            credentials.</p>
+                    </li>
+                    <li class="function-item">
+                        <div class="function-name">Riyan Khan</div>
+                        <p><strong>Data Management & Design:</strong> Implemented file-based password storage and
+                            retrieval mechanisms. Designed the interactive web presentation interface and integrated all
+                            code modules into a cohesive, production-ready application.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+        <!-- Slide 14: Conclusion -->
+        <div class="slide slide-12">
+            <div class="slide-number">14/14</div>
+            <h2>🎓 Conclusion & Future Enhancements</h2>
+            <div class="content-box">
+                <h3 style="text-align: center; margin-bottom: 30px;">Project Summary</h3>
+                <p style="font-size: 1.2em; line-height: 1.8; text-align: center; margin-bottom: 40px;">
+                    This password utility demonstrates fundamental C programming concepts including file handling,
+                    string manipulation, and user interaction. It serves as an excellent learning project for
+                    understanding basic password management principles.
+                </p>
+
+                <div class="highlight-box">
+                    <h3>🚀 Potential Enhancements</h3>
+                    <ul style="font-size: 1.1em;">
+                        <li>Implement encryption (AES/RSA) for password storage</li>
+                        <li>Add password hashing for master key</li>
+                        <li>Create a graphical user interface (GUI)</li>
+                        <li>Add password editing and deletion features</li>
+                        <li>Implement automatic backup functionality</li>
+                        <li>Add password expiration reminders</li>
+                        <li>Include clipboard integration</li>
+                        <li>Multi-user support with individual profiles</li>
+                    </ul>
+                </div>
+
+                <h3 style="text-align: center; margin-top: 40px; font-size: 2.5em;">Thank You! 🙏</h3>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
