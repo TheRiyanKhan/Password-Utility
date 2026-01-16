@@ -132,13 +132,13 @@ This is an educational project demonstrating basic C programming concepts. Passw
 ### Individual Contributions
 
 #### Priya Singh
-**Core Development:** Designed and implemented the password strength validation algorithm and random password generation functionality. Developed comprehensive presentation content and structured the technical documentation.
+**Core Development:** Designed and implemented the password strength validation algorithm and password retrieval functionality. Developed comprehensive presentation content and structured the technical documentation.
 
 #### Shivendra Kumar Sinha
 **Security Implementation:** Architected and developed the master key verification system to ensure secure authentication and protected access to stored credentials.
 
 #### Riyan Khan
-**Data Management & Design:** Implemented file-based password storage and retrieval mechanisms. Designed the interactive web presentation interface and integrated all code modules into a cohesive, production-ready application.
+**Data Management & Design:** Implemented random password generation algorithm and file-based password storage mechanisms. Designed the interactive web presentation interface and integrated all code modules into a cohesive, production-ready application.
 
 ## 📄 License
 
